@@ -1,0 +1,6 @@
+{
+  "name": "Sonora",
+  "description": "A relaxing dark-mode music streaming app with full-length tracks, search history, playlist creation, offline playback, and owner-only admin updates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

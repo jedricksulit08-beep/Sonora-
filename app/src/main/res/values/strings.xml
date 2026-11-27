@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Sonora</string>
+    <string name="sonora_tagline">Your calm midnight sound sanctuary</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_library">Library</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="listen_offline_mode">Listen Offline (Local Sanctuary)</string>
+    <string name="search_placeholder">Songs, artists, moods, or genres</string>
+    <string name="recent_searches">Recent Searches</string>
+    <string name="clear_all">Clear all</string>
+    <string name="create_playlist">Create Playlist</string>
+    <string name="offline_mode_label">Offline Mode</string>
+    <string name="owner_admin_panel">Owner Admin Studio</string>
+    <string name="owner_updates_title">Owner Updates</string>
+</resources>

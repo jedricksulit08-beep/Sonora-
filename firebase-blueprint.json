@@ -1,0 +1,162 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user profile for Sonora listener preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the user." },
+        "displayName": { "type": "string", "description": "Listener display name." },
+        "photoUrl": { "type": "string", "description": "Optional avatar URL." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "displayName", "createdAt", "updatedAt"]
+    },
+    "Playlist": {
+      "title": "Playlist",
+      "description": "User-created music playlist metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "name": { "type": "string", "description": "Playlist name." },
+        "description": { "type": "string", "description": "Optional playlist description." },
+        "coverKey": { "type": "string", "description": "Cover artwork preset or URL." },
+        "trackCount": { "type": "integer", "description": "Number of tracks in the playlist." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "name", "coverKey", "trackCount", "createdAt", "updatedAt"]
+    },
+    "PlaylistEntry": {
+      "title": "PlaylistEntry",
+      "description": "A track added to a user playlist.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "playlistId": { "type": "string", "description": "Parent playlist document ID." },
+        "trackId": { "type": "string", "description": "Unique track identifier." },
+        "title": { "type": "string", "description": "Track title." },
+        "artist": { "type": "string", "description": "Artist name." },
+        "album": { "type": "string", "description": "Album name." },
+        "genre": { "type": "string", "description": "Music genre." },
+        "durationMs": { "type": "integer", "description": "Track duration in milliseconds." },
+        "artworkUrl": { "type": "string", "description": "Optional artwork URL or preset key." },
+        "audioUrl": { "type": "string", "description": "Audio stream or bundled resource URI." },
+        "sourceType": { "type": "string", "enum": ["bundled", "audius", "owner"], "description": "Track origin." },
+        "addedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when added." }
+      },
+      "required": ["userId", "playlistId", "trackId", "title", "artist", "album", "genre", "durationMs", "audioUrl", "sourceType", "addedAt"]
+    },
+    "LikedTrack": {
+      "title": "LikedTrack",
+      "description": "A track liked/favorited by the user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "trackId": { "type": "string", "description": "Unique track identifier." },
+        "title": { "type": "string", "description": "Track title." },
+        "artist": { "type": "string", "description": "Artist name." },
+        "album": { "type": "string", "description": "Album name." },
+        "genre": { "type": "string", "description": "Music genre." },
+        "durationMs": { "type": "integer", "description": "Track duration in milliseconds." },
+        "artworkUrl": { "type": "string", "description": "Optional artwork URL or preset key." },
+        "audioUrl": { "type": "string", "description": "Audio stream or bundled resource URI." },
+        "sourceType": { "type": "string", "enum": ["bundled", "audius", "owner"], "description": "Track origin." },
+        "likedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when liked." }
+      },
+      "required": ["userId", "trackId", "title", "artist", "album", "genre", "durationMs", "audioUrl", "sourceType", "likedAt"]
+    },
+    "SearchHistoryEntry": {
+      "title": "SearchHistoryEntry",
+      "description": "Recent search query saved for the user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "query": { "type": "string", "description": "Search query string." },
+        "searchedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when searched." }
+      },
+      "required": ["userId", "query", "searchedAt"]
+    },
+    "CatalogTrack": {
+      "title": "CatalogTrack",
+      "description": "Owner-curated full-length song in the Sonora catalog.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Song title." },
+        "artist": { "type": "string", "description": "Artist name." },
+        "album": { "type": "string", "description": "Album title." },
+        "genre": { "type": "string", "description": "Genre category." },
+        "durationMs": { "type": "integer", "description": "Full track duration in milliseconds." },
+        "artworkUrl": { "type": "string", "description": "Optional cover artwork URL." },
+        "audioUrl": { "type": "string", "description": "Direct MP3/audio stream URL." },
+        "lyrics": { "type": "string", "description": "Optional synced or plain lyrics." },
+        "featured": { "type": "boolean", "description": "Whether track is spotlighted on Home." },
+        "visibility": { "type": "string", "enum": ["public", "hidden"], "description": "Track visibility status." },
+        "ownerUid": { "type": "string", "description": "Admin UID who created the track." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["title", "artist", "album", "genre", "durationMs", "audioUrl", "featured", "visibility", "ownerUid", "createdAt", "updatedAt"]
+    },
+    "OwnerUpdate": {
+      "title": "OwnerUpdate",
+      "description": "Owner-published announcement or update note for Sonora.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Update headline." },
+        "message": { "type": "string", "description": "Update body text." },
+        "versionTag": { "type": "string", "description": "Release or drop version tag." },
+        "category": { "type": "string", "enum": ["release", "drop", "maintenance", "notice"], "description": "Update category." },
+        "pinned": { "type": "boolean", "description": "Whether update is pinned on Home." },
+        "visibility": { "type": "string", "enum": ["public", "draft"], "description": "Visibility state." },
+        "ownerUid": { "type": "string", "description": "Admin UID who posted the update." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["title", "message", "versionTag", "category", "pinned", "visibility", "ownerUid", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Optional server-seeded admin marker.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile document isolated to owner."
+    },
+    "/users/{userId}/playlists/{playlistId}": {
+      "schema": { "$ref": "#/entities/Playlist" },
+      "description": "User playlists."
+    },
+    "/users/{userId}/playlists/{playlistId}/entries/{trackId}": {
+      "schema": { "$ref": "#/entities/PlaylistEntry" },
+      "description": "Tracks inside a user playlist."
+    },
+    "/users/{userId}/liked_tracks/{trackId}": {
+      "schema": { "$ref": "#/entities/LikedTrack" },
+      "description": "User liked tracks."
+    },
+    "/users/{userId}/search_history/{historyId}": {
+      "schema": { "$ref": "#/entities/SearchHistoryEntry" },
+      "description": "User search history queries."
+    },
+    "/catalog_tracks/{trackId}": {
+      "schema": { "$ref": "#/entities/CatalogTrack" },
+      "description": "Owner-curated catalog tracks readable by signed-in users and writable only by owner admin."
+    },
+    "/owner_updates/{updateId}": {
+      "schema": { "$ref": "#/entities/OwnerUpdate" },
+      "description": "Owner updates and announcements readable by signed-in users and writable only by owner admin."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Read-only admin registry."
+    }
+  }
+}
